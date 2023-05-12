@@ -1,1 +1,1 @@
-Welcome to the halflife2chaos wiki!
+In Half-Life 2 Chaos, a randomly-chosen custom effect is applied to the game periodically.
