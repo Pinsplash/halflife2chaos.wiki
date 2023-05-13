@@ -8,24 +8,9 @@ The names below are ones given to certain criteria that apply to multiple effect
 
 If an effect uses both **Boat** and **Buggy**, the effect will only require one of the two.
 
-**Water**: There must be water in the map.
-
-**No Invuln**: The player must not be invulnerable. This mainly affects the first few maps of Point Insertion.
-
 **Has Weapon**: The player must have a weapon. The map must also not be one of the first few maps of Episode One or Two, where the player only has the normal gravity gun.
 
-**Quickclip Off**: The player must not be in the quickclip state or in a vehicle.
-
 **Pickups**: There must be pickups in the map and the player must be above 50 health.
-
-**No Citadel**: The player cannot be in any Citadel map where certain effect could lead to a softlock. This includes any time the gravity gun has been charged and these maps:
-* d3_citadel_03
-* d3_citadel_04
-* d3_breen_01
-* ep1_citadel_00
-* ep1_citadel_01
-* ep1_citadel_03
-* ep1_citadel_04
 
 **Player Teleport**: The player must not be in a map where a softlock could be caused by teleporting the player. The map list is:
 * d1_trainstation_01
@@ -62,4 +47,19 @@ If an effect uses both **Boat** and **Buggy**, the effect will only require one 
 * ep2_outland_12
 * ep2_outland_12a
 
+**Quickclip Off**: The player must not be in the quickclip state or in a vehicle.
+
+**No Citadel**: The player cannot be in any Citadel map where certain effects could lead to a softlock. This includes any time the gravity gun has been charged and these maps:
+* d3_citadel_03
+* d3_citadel_04
+* d3_breen_01
+* ep1_citadel_00
+* ep1_citadel_01
+* ep1_citadel_03
+* ep1_citadel_04
+
+**No Invuln**: The player must not be invulnerable. This mainly affects the first few maps of Point Insertion.
+
 **No Vehicle**: There must not be a vehicle in the map.
+
+**Water**: There must be water in the map.
