@@ -7,3 +7,5 @@ Effects are chosen randomly, or if the user has set up [chat voting](https://git
 Effects are not allowed to be chosen if they are already active.
 
 Some effects last for a discreet amount of time. The time is **chaos_effect_time** multiplied by a time console variable specific to the effect. For example, if **chaos_effect_time** is 50 and **chaos_time_bumpy** is 0.5, then **Bumpy Road** will last for 25 seconds.
+
+If the game finds that certain effects have caused the player to be killed too many times during a single activation, the effect will be turned off immediately. The number of times is controlled by **chaos_strike_max**.
