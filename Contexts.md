@@ -14,51 +14,11 @@ If an effect uses both **Boat** and **Buggy**, the effect will only require one 
 
 **Pickups**: There must be pickups in the map and the player must be above 50 health.
 
-**Player Teleport**: The player must not be in a map where a softlock could be caused by teleporting the player. The map list is:
-* d1_trainstation_01
-* d1_trainstation_04
-* d1_trainstation_05
-* d1_canals_01
-* d1_canals_05
-* d1_canals_06
-* d1_canals_08
-* d1_canals_11
-* d1_eli_01
-* d1_eli_02
-* d1_town_02a
-* d1_town_05
-* d2_coast_11
-* d2_prison_06
-* d2_prison_08
-* d3_c17_06b
-* d3_c17_10b
-* d3_citadel_03
-* d3_citadel_04
-* d3_breen_01
-* ep1_citadel_03
-* ep1_c17_00
-* ep1_c17_00a
-* ep2_outland_01
-* ep2_outland_03
-* ep2_outland_06a
-* ep2_outland_09
-* ep2_outland_10
-* ep2_outland_11
-* ep2_outland_11a
-* ep2_outland_11b
-* ep2_outland_12
-* ep2_outland_12a
+**Player Teleport**: The player must not be in a map where a softlock could be caused by teleporting the player.
 
 **Quickclip Off**: The player must not be in the quickclip state or in a vehicle.
 
-**No Citadel**: The player cannot be in any Citadel map where certain effects could lead to a softlock. This includes any time the gravity gun has been charged and these maps:
-* d3_citadel_03
-* d3_citadel_04
-* d3_breen_01
-* ep1_citadel_00
-* ep1_citadel_01
-* ep1_citadel_03
-* ep1_citadel_04
+**Need Gravity Gun**: The map must not be one that requires the gravity gun.
 
 **No Invuln**: The player must not be invulnerable. This mainly affects the first few maps of Point Insertion.
 
