@@ -3,21 +3,21 @@
 * **Low Gravity**: Makes gravity weaker. (sv_gravity 200)
 * **Invert Gravity**: Makes gravity push upward.
 * **Pause Physics**: Makes physically simulated things stop moving. (phys_timescale 0)
-  * Contexts: **No Vehicle**, cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5396) to avoid softlocks.
+  * Contexts: **No Vehicle**, cannot occur on some maps to avoid softlocks.
 * **Fast Physics**: Makes physically simulated things move faster. (phys_timescale 4)
 * **Slow Physics**: Makes physically simulated things move slower. (phys_timescale 0.25)
 * **Black Hole**: Pulls objects towards the player. Strength scales with global gravity setting.
 * **Repulsive**: Pushes things away from the player. Strength scales with global gravity setting.
-* **Stop**: Makes the player stop moving. They can still fall and get pushed by other things.
+* **Stop**: Makes the player stop moving. The player's vehicle will stop working. They can still fall and get pushed by other things.
 * **Super Speed**: Makes the player move very quickly. (4000 units/second)
 * **Lock Vehicles**: Locks vehicles, then unlocks them when the effect ends.
   * Contexts: **Boat**, **Buggy**
 * **World of Hate**: Makes all NPCs attack each other and the player. Important ally NPCs will not attack the player or other important ally NPCs.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5410) to avoid softlocks.
+  * Contexts: Cannot occur on some maps to avoid softlocks.
 * **World of Love**: Makes all NPCs stop attacking other NPCs and the player. The player cannot hurt NPCs.
 * **World of Apathy**: Makes all NPCs stop doing anything related to other NPCs or the player.
 * **World of Fear**: Makes all NPCs afraid of other NPCs and the player. Important ally NPCs will not attack the player or other important ally NPCs.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5410) to avoid softlocks.
+  * Contexts: Cannot occur on some maps to avoid softlocks.
 * **Teleport to Random Place**: Teleports the player to a random place in the map.
   * Contexts: **Player Teleport**
 * **Spawn Random Vehicle**: Spawns a random (non-wrecked) vehicle.
@@ -30,7 +30,7 @@
 * **Player is Tiny**: Makes the player half their size.
 * **No Looking Left/Right**: Player cannot look left or right.
 * **No Looking Up/Down**: Player cannot look up or down.
-* **Super Grab**: Player can grab things from far away, pick up much heavier things, and throw things much farther. Only with hands.
+* **Didn't Skip Arm Day**: Player can grab things from far away, pick up much heavier things, and throw things much farther. Only with hands.
 * **Give Random Weapon**: Gives a random weapon.
 * **Give All Weapons**: Gives all weapons.
 * **Drop Weapons**: Drops the player's weapons.
@@ -41,17 +41,17 @@
 * **Funny Number**: Sets the player's health to 4 and armor to 20.
   * Contexts: **No Invuln**
 * **Left 4 Dead**: Spawns 20 zombies near the player.
-  * Contexts: **Has Weapon**
+  * Contexts: **Has Weapon**, cannot occur on ep1_citadel_03 to avoid a softlock.
 * **NPCs Explode on Death**: You know.
 * **Teleporter Bullets**: All bullets cause the shooter to teleport to the place the bullet landed. Some objects are excluded from this effect because they would break or cause significant lag.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5347) to avoid important NPCs teleporting to places where they would be lost forever.
+  * Contexts: Cannot occur on some maps to avoid softlocks.
 * **Credits**: Plays the game's credits.
-* **Superhot**: Mimics the game _Superhot_. The speed of the game scales with the player's movement speed.
-* **Supercold**: Opposite of **Superhot**. The speed of the game scales _inversely_ with the player's movement speed.
+* **Superhot**: Mimics the game _Superhot_. The speed of the game increases with the player's movement speed.
+* **Supercold**: Opposite of **Superhot**. The speed of the game _decreases_ with the player's movement speed.
 * **Double Barrel Shotgun**: Shotguns launch two barrels instead of bullets, or three if using the secondary fire.
   * Contexts: There must be a shotgun in the map.
 * **Enable Quickclip**: Turns on the quickclip state, which is used by speedrunners to travel through things. You might not like this if you're not familiar with it.
-  * Contexts: **Quickclip Off**, cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5388) to avoid softlocks.
+  * Contexts: **Quickclip Off**, cannot occur on some maps to avoid softlocks.
 * **Disable Quickclip**: Turns off the quickclip state.
   * Contexts: Quickclip must be on.
 * **Solid Triggers**: Makes all of the game's triggers solid.
@@ -60,9 +60,9 @@
 * **Annoying Alyx**: Spawns an evil Alyx. It is okay to kill her.
   * Contexts: **Has Weapon**
 * **Noriko, No!**: Spawns an evil Noriko.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#LL6056C57-L6056C57) because the crane would most likely not be able to do anything because of the map's design. It also cannot occur on any map with a citadel vaporizing beam thing, because the game will crash if the crane's magnet is removed.
+  * Contexts: Cannot occur on some maps because the crane would most likely not be able to do anything because of the map's design. It also cannot occur on any map with a citadel vaporizing beam thing, because the game will crash if the crane's magnet is removed.
 * **Why So Rushed?**: Makes the level loading triggers stop working. They will continue working when the effect ends.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5419) to avoid crashes.
+  * Contexts: Cannot occur on some maps to avoid crashes.
 * **Floor Is Lava**: Standing on the ground burns the player. You can stand on any non-floor surface to avoid being hurt.
   * Contexts: **No Invuln**, **Quickclip Off**
 * **Play Random Song**: Plays a song.
@@ -72,11 +72,11 @@
 * **Surprise Reforestation!**: Spawns trees around the player. There can be up to 80 trees, but some will not be spawned to avoid making the area impossible to navigate.
 * **Spawn Mounted Gun**: Spawns a random kind of mounted gun.
 * **Restart Level**: Restarts the level.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#LL6039C8-L6039C8). These maps are considered to be so long that this effect would become annoying if it were done on, but a console variable is planned to be introduced to control what maps are deemed too long.
+  * Contexts: Cannot occur on some maps. These maps are considered to be so long that this effect would become annoying if it were done on, but a console variable is planned to be introduced to control what maps are deemed too long.
 * **Remove All Pickups**: Removes all pickups in the map.
-  * Contexts: **Pickups**, **No Citadel**, **Has Weapon**, cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5381) to avoid softlocks or making the level too hard.
+  * Contexts: **Pickups**, **No Citadel**, **Has Weapon**, cannot occur on some maps to avoid softlocks or making the level too hard.
 * **Suppression Field Hiccup**: Clones all NPCs.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5328) to avoid softlocks.
+  * Contexts: Cannot occur on some maps to avoid softlocks.
 * **Vision Machine Broke**: Makes the game only render what was being rendered at the time the effect started. (r_lockpvs 1)
 * **Deja Vu?**: Loads the most recent save, then teleports the player to where they were at the moment of loading. (reload setpos)
   * Contexts: **Player Teleport**
@@ -90,13 +90,13 @@
   * Contexts: **Has Weapon**, **No Citadel**
 * **Laggy NPCs**: NPC animations lag behind what they're really doing. (cl_interp_npcs 5)
 * **Ran Out Of Glue**: Turns on physical simulation for all objects capable of using it and breaks attachments that keep things like pulleys working. Excludes most invisible things to avoid cases where objects can appear to not work because the functional part of an object separated from the visible part.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5402) to avoid softlocks.
+  * Contexts: Cannot occur on some maps to avoid softlocks.
 * **No Climbing**: Prevents the player from going up most inclines and using ladders. Stairs must be jumped up.
 * **No Saving**: The game can't be saved.
 * **No One Can Reload**: No one can reload.
   * Contexts: **Has Weapon**
 * **You Teleport?**: NPCs teleport to their destinations.
-  * Contexts: Cannot occur on [these maps](https://github.com/Pinsplash/halflife2chaos/blob/a62ea57bfc9b1b2e8eb083a9200e8626f6bf5167/sp/src/game/server/hl2/hl2_player.cpp#L5333) to avoid softlocks. ep2_outland_12 is because the striders would instantly teleport to the silo, guaranteeing you'd be stuck in a fail state the entire time the effect was on.
+  * Contexts: Cannot occur on some maps to avoid softlocks. ep2_outland_12 is because the striders would instantly teleport to the silo, guaranteeing you'd be stuck in a fail state the entire time the effect was on.
 * **Death Water**: Water kills the player when touched.
   * Contexts: **Water**
 * **Color Incorrection**: Generates a color correction lookup table and applies it. Color correction must be enabled in the video settings menu to see the effect.
