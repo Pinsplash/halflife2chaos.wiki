@@ -8,7 +8,7 @@ See the [Effects](https://github.com/Pinsplash/halflife2chaos/wiki/Effects) to s
 
 **Buggy**: There must be a buggy or jalopy in the map.
 
-If an effect uses both **Boat** and **Buggy**, the effect will only require one of the two.
+If an effect uses both **Boat** and **Buggy**, the effect will only require one of the two. Effects requiring vehicles will not allow vehicles that have fallen out of the map.
 
 **Has Weapon**: The player must have a weapon. The map must also not be one of the first few maps of Episode One or Two, where the player only has the normal gravity gun.
 
