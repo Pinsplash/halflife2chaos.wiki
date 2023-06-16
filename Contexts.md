@@ -2,7 +2,7 @@ Some effects can only happen if certain conditions are met.
 
 The names below are ones given to certain criteria that apply to multiple effects. Individual effects can have their own criteria.
 
-See the [Effects](https://github.com/Pinsplash/halflife2chaos/wiki/Effects) to see which contexts apply to which effects, and the custom criteria used by individual effects.
+See the [Effects](https://github.com/Pinsplash/halflife2chaos/wiki/Effects) page to see which contexts apply to which effects, and the custom criteria used by individual effects.
 
 **Boat**: There must be an airboat in the map.
 
