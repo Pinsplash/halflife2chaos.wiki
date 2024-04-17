@@ -1,7 +1,7 @@
 * **Zero Gravity**: Removes gravity. (sv_gravity 0)
 * **Super Gravity**: Makes gravity stronger. (sv_gravity 1800)
 * **Low Gravity**: Makes gravity weaker. (sv_gravity 200)
-* **Invert Gravity**: Makes gravity push upward.
+* **Invert Gravity**: Makes gravity push upward. (sv_gravity to the inverse of what it currently is)
 * **Pause Physics**: Makes physically simulated things stop moving. (phys_timescale 0)
   * Contexts: **No Vehicle**, cannot occur on some maps to avoid softlocks.
 * **Fast Physics**: Makes physically simulated things move faster. (phys_timescale 4)
@@ -41,6 +41,7 @@
 * **Funny Number**: Sets the player's health to 4 and armor to 20.
   * Contexts: **No Invuln**
 * **Left 4 Dead**: Spawns 20 zombies near the player.
+  * **Left 4 Dead 2**: Alternate mode which continuously spawns zombies in locations the player cannot see.
   * Contexts: **Has Weapon**, cannot occur on ep1_citadel_03 to avoid a softlock.
 * **NPCs Explode on Death**: You know.
 * **Teleporter Bullets**: All bullets cause the shooter to teleport to the place the bullet landed. Some objects are excluded from this effect because they would break or cause significant lag. Vehicles currently cannot teleport due to a trigger detection bug.
@@ -87,7 +88,7 @@
 * **Force In/Out Vehicle**: Puts the player into a vehicle if they're not in one. Makes the player leave their vehicle if they're in one.
   * Contexts: **Buggy**, **Boat**, **Player Teleport**. This effect ignores **Player Teleport** if the player is currently in a vehicle, because forcing a player to exit a vehicle does not move them very far away.
 * **Remove Random Weapon**: Removes a random weapon from the player.
-  * Contexts: **No Citadel**, cannot occur if the player only has one weapon.
+  * Contexts: **No Citadel**, cannot occur if the player only has one weapon, cannot occur on d2_coast_11 to avoid a softlock.
 * **Laggy NPCs**: NPC animations lag behind what they're really doing. (cl_interp_npcs 5)
 * **Ran Out Of Glue**: Turns on physical simulation for all objects capable of using it and breaks attachments that keep things like pulleys working. Excludes most invisible things to avoid cases where objects can appear to not work because the functional part of an object separated from the visible part.
   * Contexts: Cannot occur on some maps to avoid softlocks.
@@ -114,5 +115,6 @@
 * **Vexing Vortigaunt**: Spawns an evil Vortigaunt. It is okay to kill him. If an important vortigaunt dies and an evil vortigaunt exists in the map, the evil vortigaunt will become good and replace him.
   * Contexts: **Has Weapon**
 * **Spam Alt Fire**: Make the player use their right click function constantly.
-* **Vampires**: The player and NPCs gain health upon damaging enemies, equal to the health gained.
+* **Vampires**: The player and NPCs gain health upon damaging enemies, equal to the damage dealt.
 * **Swap Health & Suit Power**: Swaps the values of the player's health and suit power. If the player has no suit power, they die.
+* **Yaw Is Roll**: The player's camera's roll value is made to always match its yaw value.
