@@ -24,8 +24,8 @@
 * **Spawn Random NPC**: Spawns a random NPC. If an important NPC dies and a clone of them exists in the map, the clone will replace them.
 * **Water World**: The game pretends the player is underwater. The player will not count as underwater when in a vehicle.
   * Contexts: **Pickups**
-* **Where Are The Objects?**: Hides most things. (r_drawfuncdetail 0;r_drawstaticprops 0;r_drawentities 0)
-* **Ultra Low Detail**: Makes the game's graphics have very low detail. (mat_picmip 4;r_lod 6;mat_filtertextures 0;mat_filterlightmaps 0)
+* **Where Are The Objects?**: Hides most things. (r_drawfuncdetail 0, r_drawstaticprops 0, r_drawentities 0)
+* **Ultra Low Detail**: Makes the game's graphics have very low detail. (mat_picmip 4, r_lod 6, mat_filtertextures 0, mat_filterlightmaps 0)
 * **Player is Huge**: Makes the player double their size.
 * **Player is Tiny**: Makes the player half their size.
 * **No Looking Left/Right**: Player cannot look left or right.
@@ -118,3 +118,5 @@
 * **Vampires**: The player and NPCs gain health upon damaging enemies, equal to the damage dealt.
 * **Swap Health & Suit Power**: Swaps the values of the player's health and suit power. If the player has no suit power, they die.
 * **Yaw Is Roll**: The player's camera's roll value is made to always match its yaw value.
+* **Normal Vision**: Sets variables to show normal maps. (mat_normalmaps 1, mat_normals 1, r_3dsky 0, r_drawskybox 0) The skybox is disabled to avoid flashing problems.
+* **Give Everyone RPGs**: Gives the player and all NPCs RPGs.
