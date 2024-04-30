@@ -120,3 +120,5 @@
 * **Yaw Is Roll**: The player's camera's roll value is made to always match its yaw value.
 * **Normal Vision**: Sets variables to show normal maps. (mat_normalmaps 1, mat_normals 1, r_3dsky 0, r_drawskybox 0) The skybox is disabled to avoid flashing problems.
 * **Give Everyone RPGs**: Gives the player and all NPCs RPGs.
+* **Touch the Grass**: Heals the player when they're standing on grass.
+* **Changing Pitch**: NPCs say voicelines at varying pitches.
