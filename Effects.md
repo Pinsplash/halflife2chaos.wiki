@@ -122,3 +122,8 @@
 * **Give Everyone RPGs**: Gives the player and all NPCs RPGs.
 * **Touch the Grass**: Heals the player when they're standing on grass.
 * **Changing Pitch**: NPCs say voicelines at varying pitches.
+* **Logic Explosion**: All entities are sent a random input. Reactions vary widely.
+* **Seeing Vision**: Models use the screen texture. (_rt_FullFrameFB)
+* **Camera Gravity**: Gravity direction matches camera direction.
+* **Classic Physics**: Makes things unable to rotate, emulating HL1 physics.
+* **DVD Crosshair**: Makes the crosshair bounce around on the screen. Things related to the crosshair (e.g. direction gun fires) will follow the crosshair's motion.
