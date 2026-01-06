@@ -15,7 +15,7 @@
 * **World of Hate**: Makes all NPCs attack each other and the player. Important ally NPCs will not attack the player or other important ally NPCs.
   * Contexts: Cannot occur on some maps to avoid softlocks.
 * **World of Love**: Makes all NPCs stop attacking other NPCs and the player. The player cannot hurt NPCs.
-* **World of Apathy**: Makes all NPCs stop doing anything related to other NPCs or the player.
+* **World of Apathy**: Makes all NPCs stop doing anything related to combat.
 * **World of Fear**: Makes all NPCs afraid of other NPCs and the player. Important ally NPCs will not attack the player or other important ally NPCs.
   * Contexts: Cannot occur on some maps to avoid softlocks.
 * **Teleport to Random Place**: Teleports the player to a random place in the map.
