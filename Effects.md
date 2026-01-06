@@ -20,7 +20,7 @@
   * Contexts: Cannot occur on some maps to avoid softlocks.
 * **Teleport to Random Place**: Teleports the player to a random place in the map.
   * Contexts: **Player Teleport**
-* **Spawn Random Vehicle**: Spawns a random (non-wrecked) vehicle.
+* **Spawn Random Vehicle**: Spawns a random (non-wrecked) vehicle. Vehicle size scales with player size.
 * **Spawn Random NPC**: Spawns a random NPC. If an important NPC dies and a clone of them exists in the map, the clone will replace them.
 * **Water World**: The game pretends the player is underwater. The player will not count as underwater when in a vehicle.
   * Contexts: **Pickups**
@@ -34,17 +34,16 @@
 * **Give Random Weapon**: Gives a random weapon.
 * **Give All Weapons**: Gives all weapons.
 * **Drop Weapons**: Drops the player's weapons.
-  * Contexts: **Has Weapon**, **No Citadel**
+  * Contexts: **Need Gravity Gun**
 * **Grenade Guns**: All bullets are replaced with grenades. Grenades shot by friendly NPCs are colored blue.
   * Contexts: **No Invuln**
 * **Wobbly**: Moves the player's camera back and forth vigorously. Strength scales with player size.
 * **Funny Number**: Sets the player's health to 4 and armor to 20.
   * Contexts: **No Invuln**
 * **Left 4 Dead**: Spawns 20 zombies near the player.
-  * **Left 4 Dead 2**: Alternate mode which continuously spawns zombies in locations the player cannot see.
-  * Contexts: **Has Weapon**, cannot occur on ep1_citadel_03 to avoid a softlock.
+  * Contexts: **Has Weapon**
 * **NPCs Explode on Death**: You know.
-* **Teleporter Bullets**: All bullets cause the shooter to teleport to the place the bullet landed. Some objects are excluded from this effect because they would break or cause significant lag. Vehicles currently cannot teleport due to a trigger detection bug.
+* **Teleporter Bullets**: All bullets cause the shooter to teleport to the place the bullet landed. Some objects are excluded from this effect because they would break or cause significant lag.
   * Contexts: Cannot occur on some maps to avoid softlocks.
 * **Credits**: Plays the game's credits.
 * **Superhot**: Mimics the game _Superhot_. The speed of the game increases with the player's movement speed.
@@ -58,9 +57,8 @@
 * **Solid Triggers**: Makes all of the game's triggers solid.
 * **Pretty Colors**: Colors all colorable objects.
 * **Beer I owed ya**: Spawns a beer bottle as large as the room will allow, unless going any larger would cause significant lag.
-* **Annoying Alyx**: Spawns an evil Alyx. It is okay to kill her. If the original Alyx dies and an evil Alyx exists in the map, the evil Alyx will become good and replace her.
-  * Contexts: **Has Weapon**
-* **Noriko, No!**: Spawns an evil Noriko.
+* **Annoying Alyx**: Spawns an evil Alyx with her gun. See note about evil NPCs below.
+* **Noriko, No!**: Spawns an evil Noriko in a crane. See note about evil NPCs below.
   * Contexts: Cannot occur on some maps because the crane would most likely not be able to do anything because of the map's design. It also cannot occur on any map with a citadel vaporizing beam thing, because the game will crash if the crane's magnet is removed.
 * **Why So Rushed?**: Makes the level loading triggers stop working. They will continue working when the effect ends.
   * Contexts: Cannot occur on some maps to avoid crashes.
@@ -73,9 +71,9 @@
 * **Surprise Reforestation!**: Spawns trees around the player. There can be up to 80 trees, but some will not be spawned to avoid making the area impossible to navigate.
 * **Spawn Mounted Gun**: Spawns a random kind of mounted gun.
 * **Restart Level**: Restarts the level.
-  * Contexts: Cannot occur on some maps. These maps are considered to be so long that this effect would become annoying if it were done on, but a console variable is planned to be introduced to control what maps are deemed too long.
+  * Contexts: **Extreme**
 * **Remove All Pickups**: Removes all pickups in the map.
-  * Contexts: **Pickups**, **No Citadel**, **Has Weapon**, cannot occur on some maps to avoid softlocks or making the level too hard.
+  * Contexts: **Pickups**, **Need Gravity Gun**, cannot occur on some maps to avoid softlocks or making the level too hard.
 * **Suppression Field Hiccup**: Clones all NPCs. If an important NPC dies and a clone of them exists in the map, the clone will replace them.
   * Contexts: Cannot occur on some maps to avoid softlocks.
 * **Vision Machine Broke**: Makes the game only render what was being rendered at the time the effect started. (r_lockpvs 1)
@@ -88,10 +86,10 @@
 * **Force In/Out Vehicle**: Puts the player into a vehicle if they're not in one. Makes the player leave their vehicle if they're in one.
   * Contexts: **Buggy**, **Boat**, **Player Teleport**. This effect ignores **Player Teleport** if the player is currently in a vehicle, because forcing a player to exit a vehicle does not move them very far away.
 * **Remove Random Weapon**: Removes a random weapon from the player.
-  * Contexts: **No Citadel**, cannot occur if the player only has one weapon, cannot occur on d2_coast_11 to avoid a softlock.
+  * Contexts: **Need Gravity Gun**, cannot occur unless the player has multiple weapons, cannot occur on d2_coast_11 to avoid a softlock.
 * **Laggy NPCs**: NPC animations lag behind what they're really doing. (cl_interp_npcs 5)
 * **Ran Out Of Glue**: Turns on physical simulation for all objects capable of using it and breaks attachments that keep things like pulleys working. Excludes most invisible things to avoid cases where objects can appear to not work because the functional part of an object separated from the visible part.
-  * Contexts: Cannot occur on some maps to avoid softlocks.
+  * Contexts: **Extreme**, cannot occur on some maps to avoid softlocks.
 * **No Climbing**: Prevents the player from going up most inclines and using ladders. Stairs must be jumped up.
   * Contexts: Cannot occur on d1_trainstation_05 because it's a bad map to be introduced to the effect on.
 * **No Saving**: The game can't be saved.
@@ -102,18 +100,12 @@
 * **Death Water**: Water kills the player when touched.
   * Contexts: **Water**
 * **Color Incorrection**: Generates a color correction lookup table and applies it. Color correction must be enabled in the video settings menu to see the effect.
-* **Bastard Barney**: Spawns an evil Barney. It is okay to kill him. If the original Barney dies and an evil Barney exists in the map, the evil Barney will become good and replace him.
-  * Contexts: **Has Weapon**
+* **Bastard Barney**: Spawns an evil Barney with an AR2. See note about evil NPCs below.
 * **Good Man**: Spawns a friendly Gman with an RPG. It is okay if he dies.
-  * Contexts: **Has Weapon**
-* **Krazy Kleiner**: Spawns an evil Kleiner with a shotgun. It is okay to kill him.
-  * Contexts: **Has Weapon**
-* **Griefing Grigori**: Spawns an evil Grigori. It is okay to kill him. If the original Grigori dies and an evil Grigori exists in the map, the evil Grigori will become good and replace him.
-  * Contexts: **Has Weapon**
-* **Malignant Mossman**: Spawns an evil Mossman with a crowbar. It is okay to kill her.
-  * Contexts: **Has Weapon**
-* **Vexing Vortigaunt**: Spawns an evil Vortigaunt. It is okay to kill him. If an important vortigaunt dies and an evil vortigaunt exists in the map, the evil vortigaunt will become good and replace him.
-  * Contexts: **Has Weapon**
+* **Krazy Kleiner**: Spawns an evil Kleiner with a shotgun. See note about evil NPCs below.
+* **Griefing Grigori**: Spawns an evil Grigori with his gun. See note about evil NPCs below.
+* **Malignant Mossman**: Spawns an evil Mossman with a crowbar. See note about evil NPCs below.
+* **Vexing Vortigaunt**: Spawns an evil Vortigaunt. See note about evil NPCs below.
 * **Spam Alt Fire**: Make the player use their right click function constantly.
 * **Vampires**: The player and NPCs gain health upon damaging enemies, equal to the damage dealt.
 * **Swap Health & Suit Power**: Swaps the values of the player's health and suit power. If the player has no suit power, they die.
@@ -123,7 +115,23 @@
 * **Touch the Grass**: Heals the player when they're standing on grass.
 * **Changing Pitch**: NPCs say voicelines at varying pitches.
 * **Logic Explosion**: All entities are sent a random input. Reactions vary widely.
+  * Contexts: **Extreme**
 * **Seeing Vision**: Models use the screen texture. (_rt_FullFrameFB)
+  * Contexts: Cannot occur on d3_c17_01 to avoid a crash.
 * **Camera Gravity**: Gravity direction matches camera direction.
 * **Classic Physics**: Makes things unable to rotate, emulating HL1 physics.
 * **DVD Crosshair**: Makes the crosshair bounce around on the screen. Things related to the crosshair (e.g. direction gun fires) will follow the crosshair's motion.
+* **Hands-on Dr. Breen**: Spawns an evil Breen with a gravity gun. See note about evil NPCs below.
+* **Left 4 Dead 2**: Spawns zombies in hidden places. Previously part of **Left 4 Dead**. It would randomly decide between its current effect and this one.
+* **On The Run**: Spawns metrocops in hidden places.
+* **Sector Sweep**: Spawns 20 scanners near the player.
+* **AR3s**: AR2 energy balls home onto enemies.
+  * Contexts: There must be an AR2 in the map.
+* **What a Spider Does**: All walls and ceilings are climbable using HL1 ladder movement.
+* **Timeskip**: Quickly turns up host_timescale, then sets it back to normal. The result is that the game skips many seconds into the future.
+* **Full Auto**: Anytime a weapon is fired, its entire clip is forcibly used at once.
+  * Contexts: **Has Weapon**
+* **Mirror World**: In all regards except HUD, flips the screen. Audio and input are included.
+* **Evil Eli**: Spawns an evil Eli with a crossbow. See note about evil NPCs below.
+
+Evil NPCs: Evil NPCs will attack anything that lives. Evil NPCs spawn in hidden locations to make them harder to kill, except **Noriko, No!**. It is always okay to kill evil NPCs. If a good version of an evil NPC exists on the same map and dies, the evil NPC will become good. All evil NPC effects use the **Far Enemy** context except **Noriko, No!**.
