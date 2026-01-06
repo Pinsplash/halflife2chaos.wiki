@@ -28,7 +28,7 @@
 * **Ultra Low Detail**: Makes the game's graphics have very low detail. (mat_picmip 4, r_lod 6, mat_filtertextures 0, mat_filterlightmaps 0)
 * **Player is Huge**: Makes the player double their size.
 * **Player is Tiny**: Makes the player half their size.
-* **No Looking Left/Right**: Player cannot look left or right.
+* **No Looking Left/Right**: Player cannot look left or right. If you use a custom m_yaw value, put the value in yaw.cfg and its inverse in negative_yaw.cfg in order for this effect to set it back to the correct value when the effect ends.
 * **No Looking Up/Down**: Player cannot look up or down.
 * **Didn't Skip Arm Day**: Player can grab things from far away, pick up much heavier things, and throw things much farther. Only with hands.
 * **Give Random Weapon**: Gives a random weapon.
@@ -131,7 +131,7 @@
 * **Timeskip**: Quickly turns up host_timescale, then sets it back to normal. The result is that the game skips many seconds into the future.
 * **Full Auto**: Anytime a weapon is fired, its entire clip is forcibly used at once.
   * Contexts: **Has Weapon**
-* **Mirror World**: In all regards except HUD, flips the screen. Audio and input are included.
+* **Mirror World**: In all regards except HUD, flips the screen. Audio and input are included. If you use a custom m_yaw value, put the value in yaw.cfg and its inverse in negative_yaw.cfg in order for this effect to set it back to the correct value when the effect ends.
 * **Evil Eli**: Spawns an evil Eli with a crossbow. See note about evil NPCs below.
 
 Evil NPCs: Evil NPCs will attack anything that lives. Evil NPCs spawn in hidden locations to make them harder to kill, except **Noriko, No!**. It is always okay to kill evil NPCs. If a good version of an evil NPC exists on the same map and dies, the evil NPC will become good. All evil NPC effects use the **Far Enemy** context except **Noriko, No!**.
