@@ -1,4 +1,4 @@
-Anything from Half-Life 2 Chaos is free to use in other mods. That's what open source is for! No illegal code is used. Below is a small list of code snippets I expect people would be interested in using. Many of these are specialized to my specific use cases and will require work for you to get working in your mod.
+Anything from Half-Life 2 Chaos is free to use in other mods. That's what open source is for! No illegal code is used. Below is a list of code snippets I expect people would be interested in using. Many of these are specialized to my specific use cases and will require work for you to get working in your mod.
 
 * Perfectly consistent bunnyhopping when holding space ([1](https://github.com/Pinsplash/halflife2chaos/commit/88ca2fbdba6dcb604fcb74fac0fd36594a7e70c3))
 * NPC-usable weapons
