@@ -10,6 +10,7 @@ Only one can logically be on at a time:
 * **Zero Gravity**, **Super Gravity**, **Low Gravity**
 * **Pause Physics**, **Fast Physics**, **Slow Physics**
 * **World of Apathy**, **World of Fear**, **World of Hate**, **World of Love**
+* **Timeskip**, **Superhot**, **Supercold**
 
 Technical reasons:
 * **Black Hole**, **Double Barrel Shotgun**
