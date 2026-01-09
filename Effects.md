@@ -134,4 +134,4 @@
 * **Mirror World**: In all regards except HUD, flips the screen. Audio and input are included. If you use a custom m_yaw value, put the value in yaw.cfg and its inverse in negative_yaw.cfg in order for this effect to set it back to the correct value when the effect ends.
 * **Evil Eli**: Spawns an evil Eli with a crossbow. See note about evil NPCs below.
 
-Evil NPCs: Evil NPCs will attack anything that lives. Evil NPCs spawn in hidden locations to make them harder to kill, except **Noriko, No!**. It is always okay to kill evil NPCs. If a good version of an evil NPC exists on the same map and dies, the evil NPC will become good. All evil NPC effects use the **Far Enemy** context except **Noriko, No!**.
+Evil NPCs: Evil NPCs will attack anything that lives. Evil NPCs spawn in hidden locations to make them harder to kill, except **Noriko, No!**. It is always okay to kill evil NPCs. All evil NPC effects use the **Far Enemy** context except **Noriko, No!**.
