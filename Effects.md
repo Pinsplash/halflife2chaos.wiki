@@ -40,8 +40,8 @@
 * **Wobbly**: Moves the player's camera back and forth vigorously. Strength scales with player size.
 * **Funny Number**: Sets the player's health to 4 and armor to 20.
   * Contexts: **No Invuln**
-* **Left 4 Dead**: Spawns 20 zombies near the player.
-  * Contexts: **Has Weapon**
+* **Left 4 Dead**: Spawns 15 zombies near the player and more in hidden places.
+  * Contexts: **Enemy Spam**
 * **NPCs Explode on Death**: You know.
 * **Teleporter Bullets**: All bullets cause the shooter to teleport to the place the bullet landed. Some objects are excluded from this effect because they would break or cause significant lag.
   * Contexts: Cannot occur on some maps to avoid softlocks.
@@ -58,6 +58,7 @@
 * **Pretty Colors**: Colors all colorable objects.
 * **Beer I owed ya**: Spawns a beer bottle as large as the room will allow, unless going any larger would cause significant lag.
 * **Annoying Alyx**: Spawns an evil Alyx with her gun. See note about evil NPCs below.
+  * Contexts: **Far Enemy**
 * **Noriko, No!**: Spawns an evil Noriko in a crane. See note about evil NPCs below.
   * Contexts: Cannot occur on some maps because the crane would most likely not be able to do anything because of the map's design. It also cannot occur on any map with a citadel vaporizing beam thing, because the game will crash if the crane's magnet is removed.
 * **Why So Rushed?**: Makes the level loading triggers stop working. They will continue working when the effect ends.
@@ -75,7 +76,7 @@
 * **Remove All Pickups**: Removes all pickups in the map.
   * Contexts: **Pickups**, **Need Gravity Gun**, cannot occur on some maps to avoid softlocks or making the level too hard.
 * **Suppression Field Hiccup**: Clones all NPCs. If an important NPC dies and a clone of them exists in the map, the clone will replace them.
-  * Contexts: Cannot occur on some maps to avoid softlocks.
+  * Contexts: **No Spam NPCs**, cannot occur on some maps to avoid softlocks.
 * **Vision Machine Broke**: Makes the game only render what was being rendered at the time the effect started. (r_lockpvs 1)
 * **Deja Vu?**: Loads the most recent save, then teleports the player to where they were at the moment of loading. (reload setpos)
   * Contexts: **Player Teleport**
@@ -101,17 +102,22 @@
   * Contexts: **Water**
 * **Color Incorrection**: Generates a color correction lookup table and applies it. Color correction must be enabled in the video settings menu to see the effect.
 * **Bastard Barney**: Spawns an evil Barney with an AR2. See note about evil NPCs below.
+  * Contexts: **Far Enemy**
 * **Good Man**: Spawns a friendly Gman with an RPG. It is okay if he dies.
 * **Krazy Kleiner**: Spawns an evil Kleiner with a shotgun. See note about evil NPCs below.
+  * Contexts: **Far Enemy**
 * **Griefing Grigori**: Spawns an evil Grigori with his gun. See note about evil NPCs below.
+  * Contexts: **Far Enemy**
 * **Malignant Mossman**: Spawns an evil Mossman with a crowbar. See note about evil NPCs below.
+  * Contexts: **Far Enemy**
 * **Vexing Vortigaunt**: Spawns an evil Vortigaunt. See note about evil NPCs below.
+  * Contexts: **Far Enemy**
 * **Spam Alt Fire**: Make the player use their right click function constantly.
 * **Vampires**: The player and NPCs gain health upon damaging enemies, equal to the damage dealt.
 * **Swap Health & Suit Power**: Swaps the values of the player's health and suit power. If the player has no suit power, they die.
 * **Yaw Is Roll**: The player's camera's roll value is made to always match its yaw value.
 * **Normal Vision**: Sets variables to show normal maps. (mat_normalmaps 1, mat_normals 1, r_3dsky 0, r_drawskybox 0) The skybox is disabled to avoid flashing problems.
-* **Give Everyone RPGs**: Gives the player and all NPCs RPGs.
+* **Give Everyone RPGs**: Gives all NPCs RPGs.
 * **Touch the Grass**: Heals the player when they're standing on grass.
 * **Changing Pitch**: NPCs say voicelines at varying pitches.
 * **Logic Explosion**: All entities are sent a random input. Reactions vary widely.
@@ -122,9 +128,11 @@
 * **Classic Physics**: Makes things unable to rotate, emulating HL1 physics.
 * **DVD Crosshair**: Makes the crosshair bounce around on the screen. Things related to the crosshair (e.g. direction gun fires) will follow the crosshair's motion.
 * **Hands-on Dr. Breen**: Spawns an evil Breen with a gravity gun. See note about evil NPCs below.
-* **Left 4 Dead 2**: Spawns zombies in hidden places. Previously part of **Left 4 Dead**. It would randomly decide between its current effect and this one.
+  * Contexts: **Far Enemy**
 * **On The Run**: Spawns metrocops in hidden places.
+  * Contexts: **Enemy Spam**
 * **Sector Sweep**: Spawns 20 scanners near the player.
+  * Contexts: **No Spam NPCs**
 * **AR3s**: AR2 energy balls home onto enemies.
   * Contexts: There must be an AR2 in the map.
 * **What a Spider Does**: All walls and ceilings are climbable using HL1 ladder movement.
@@ -133,5 +141,6 @@
   * Contexts: **Has Weapon**
 * **Mirror World**: In all regards except HUD, flips the screen. Audio and input are included. If you use a custom m_yaw value, put the value in yaw.cfg and its inverse in negative_yaw.cfg in order for this effect to set it back to the correct value when the effect ends.
 * **Evil Eli**: Spawns an evil Eli with a crossbow. See note about evil NPCs below.
+  * Contexts: **Far Enemy**
 
 Evil NPCs: Evil NPCs will attack anything that lives. Evil NPCs spawn in hidden locations to make them harder to kill, except **Noriko, No!**. It is always okay to kill evil NPCs. All evil NPC effects use the **Far Enemy** context except **Noriko, No!**.
