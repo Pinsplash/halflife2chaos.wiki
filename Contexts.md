@@ -10,6 +10,8 @@ See the [Effects](https://github.com/Pinsplash/halflife2chaos/wiki/Effects) page
 
 If an effect uses both **Boat** and **Buggy**, the effect will only require one of the two. Effects requiring vehicles will not allow vehicles that have fallen out of the map.
 
+**Enemy Spam**: Combination of **Has Weapon**, **Far Enemy**, and **No Spam NPCs**.
+
 **Extreme**: If chaos_restart or chaos_reset have been used, or **Restart Level** activated, effects with this context are not allowed until a new map has been reached.
 
 **Far Enemy**: In addition to the effects of **Has Weapon**, certain maps where you are separated from an important NPC, whose death will cause a game reset, are not allowed.
@@ -25,6 +27,8 @@ If an effect uses both **Boat** and **Buggy**, the effect will only require one 
 **Need Gravity Gun**: In addition to the effects of **Has Weapon**, the map must not be one that would cause a softlock if the gravity gun was lost.
 
 **No Invuln**: The player must not be invulnerable. This mainly affects the first few maps of Point Insertion.
+
+**No Spam NPCs**: The map must not have any NPCs spawned by an effect that spawns many of an NPC.
 
 **No Vehicle**: There must not be a vehicle in the map.
 
