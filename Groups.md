@@ -16,3 +16,4 @@ Technical reasons:
 * **Black Hole**, **Double Barrel Shotgun**
 * **Repulsive**, **Double Barrel Shotgun**
 * **Slow Physics**, **Floor Is Lava**
+* **Orthographic Camera**, **DVD Crosshair**
