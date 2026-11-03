@@ -21,14 +21,14 @@
 * **Teleport to Random Place**: Teleports the player to a random place in the map.
   * Contexts: **Player Teleport**
 * **Spawn Random Vehicle**: Spawns a random (non-wrecked) vehicle. Vehicle size scales with player size.
-* **Spawn Random NPC**: Spawns a random NPC. If an important NPC dies and a clone of them exists in the map, the clone will replace them.
+* **Spawn Random NPC**: Spawns a random NPC.
 * **Water World**: The game pretends the player is underwater. The player will not count as underwater when in a vehicle.
   * Contexts: **Pickups**
 * **Where Are The Objects?**: Hides most things. (r_drawfuncdetail 0, r_drawstaticprops 0, r_drawentities 0)
 * **Ultra Low Detail**: Makes the game's graphics have very low detail. (mat_picmip 4, r_lod 6, mat_filtertextures 0, mat_filterlightmaps 0)
 * **Player is Huge**: Makes the player double their size.
 * **Player is Tiny**: Makes the player half their size.
-* **No Looking Left/Right**: Player cannot look left or right. If you use a custom m_yaw value, put the value in yaw.cfg and its inverse in negative_yaw.cfg in order for this effect to set it back to the correct value when the effect ends.
+* **No Looking Left/Right**: Player cannot look left or right.
 * **No Looking Up/Down**: Player cannot look up or down.
 * **Didn't Skip Arm Day**: Player can grab things from far away, pick up much heavier things, and throw things much farther. Only with hands.
 * **Give Random Weapon**: Gives a random weapon.
@@ -77,7 +77,7 @@
   * Contexts: **Pickups**, **Need Gravity Gun**, cannot occur on some maps to avoid softlocks or making the level too hard.
 * **Suppression Field Hiccup**: Clones all NPCs. If an important NPC dies and a clone of them exists in the map, the clone will replace them.
   * Contexts: **No Spam NPCs**, cannot occur on some maps to avoid softlocks.
-* **Vision Machine Broke**: Makes the game only render what was being rendered at the time the effect started. (r_lockpvs 1)
+* **Vision Machine Broke**: Makes the game only render what was being rendered at the time the effect started. (r_lockpvs 1, r_drawskybox 0) The skybox is disabled to avoid flashing problems.
 * **Deja Vu?**: Loads the most recent save, then teleports the player to where they were at the moment of loading. (reload setpos)
   * Contexts: **Player Teleport**
 * **Bumpy Road**: Makes invisible bumps in front of the vehicle.
@@ -119,6 +119,7 @@
 * **Normal Vision**: Sets variables to show normal maps. (mat_normalmaps 1, mat_normals 1, r_3dsky 0, r_drawskybox 0) The skybox is disabled to avoid flashing problems.
 * **Give Everyone RPGs**: Gives all NPCs RPGs.
 * **Touch the Grass**: Heals the player when they're standing on grass.
+  * Contexts: Cannot occur on maps with little to no grass.
 * **Changing Pitch**: NPCs say voicelines at varying pitches.
 * **Logic Explosion**: All entities are sent a random input. Reactions vary widely.
   * Contexts: **Extreme**
@@ -133,14 +134,18 @@
   * Contexts: **Enemy Spam**
 * **Sector Sweep**: Spawns 20 scanners near the player.
   * Contexts: **No Spam NPCs**
-* **AR3s**: AR2 energy balls home onto enemies.
-  * Contexts: There must be an AR2 in the map.
+* **AR3s**: AR2 energy balls home onto enemies and are generally stronger.
+  * Contexts: The player must have energy ball ammo, or an energy ball ammo pickup must exist somewhere in the map, or a Combine elite soldier must exist somewhere in the map.
 * **What a Spider Does**: All walls and ceilings are climbable using HL1 ladder movement.
 * **Timeskip**: Quickly turns up host_timescale, then sets it back to normal. The result is that the game skips many seconds into the future.
 * **Full Auto**: Anytime a weapon is fired, its entire clip is forcibly used at once.
   * Contexts: **Has Weapon**
-* **Mirror World**: In all regards except HUD, flips the screen. Audio and input are included. If you use a custom m_yaw value, put the value in yaw.cfg and its inverse in negative_yaw.cfg in order for this effect to set it back to the correct value when the effect ends.
+* **Mirror World**: In all regards except HUD, flips the screen. Audio and input are included.
 * **Evil Eli**: Spawns an evil Eli with a crossbow. See note about evil NPCs below.
   * Contexts: **Far Enemy**
+* **Don't Shoot The Gulls**: Spawns a bunch of seagulls which will cause a game over if killed.
+* **Funny Feeling**: Stretches and contracts screen (r_aspectratio)
 
 Evil NPCs: Evil NPCs will attack anything that lives. Evil NPCs spawn in hidden locations to make them harder to kill, except **Noriko, No!**. It is always okay to kill evil NPCs. All evil NPC effects use the **Far Enemy** context except **Noriko, No!**.
+
+Effect-spawned NPCs: If an important NPC dies and a clone of them exists in the map, the clone will replace them.
