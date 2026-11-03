@@ -5,6 +5,7 @@ Gameplay reasons:
 * **Super Speed**, **Superhot**, **Supercold**
 * **No Looking Left/Right**, **Left 4 Dead**
 * **No Looking Up/Down**, **Left 4 Dead**
+* **Left 4 Dead**, **On The Run**
 
 Only one can logically be on at a time:
 * **Zero Gravity**, **Super Gravity**, **Low Gravity**
